@@ -1,0 +1,42 @@
+name: Surveillance playlist Spotify
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: spotify
+  cancel-in-progress: false
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests
+
+      - name: Vérifier la playlist
+        run: python check_playlist.py
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+          PLAYLIST_URL: ${{ secrets.PLAYLIST_URL }}
+          PERSONNE_ID: ${{ secrets.PERSONNE_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+
+      - name: Sauvegarder la mémoire des titres déjà vus
+        run: |
+          git config user.name "bot-playlist"
+          git config user.email "bot-playlist@users.noreply.github.com"
+          git add etat.json
+          git diff --cached --quiet || (git commit -m "Mise à jour des titres vus" && git push)
