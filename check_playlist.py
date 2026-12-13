@@ -83,6 +83,9 @@ def notifier(message):
 def main():
     token = obtenir_access_token()
     titres = lire_titres(token, identifiant_playlist(PLAYLIST_URL))
+    print(f"{len(titres)} titres lus. Personne surveillée : {PERSONNE_ID}")
+    for t in titres[-5:]:
+        print("-", t["nom"], "| ajouté par :", t["par"])
     actuelles = {t["cle"] for t in titres}
 
     if os.path.exists(ETAT_FICHIER):
