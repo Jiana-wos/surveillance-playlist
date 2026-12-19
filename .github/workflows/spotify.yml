@@ -32,7 +32,10 @@ jobs:
           SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
           PLAYLIST_URL: ${{ secrets.PLAYLIST_URL }}
           PERSONNE_ID: ${{ secrets.PERSONNE_ID }}
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          EMAIL_ADRESSE: ${{ secrets.EMAIL_ADRESSE }}
+          EMAIL_MOT_DE_PASSE: ${{ secrets.EMAIL_MOT_DE_PASSE }}
+          EMAIL_DESTINATAIRE: ${{ secrets.EMAIL_DESTINATAIRE }}
+          SMTP_SERVEUR: ${{ secrets.SMTP_SERVEUR }}
 
       - name: Sauvegarder la mémoire des titres déjà vus
         run: |
